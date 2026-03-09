@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GeoShield — API & Cost Reference</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #030a0d; --bg-card: rgba(6,15,20,0.9); --border: rgba(0,250,194,0.15);
+      --cyan: #00fac2; --green: #10f07a; --amber: #fbbf24; --orange: #f97316;
+      --red: #ef4444; --text: #cffff4; --text-dim: rgba(180,240,228,0.6);
+      --text-dimmer: rgba(180,240,228,0.35);
+      --font-display: 'Syne', sans-serif; --font-mono: 'DM Mono', monospace; --font-body: 'DM Sans', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); padding: 40px; }
+    h1 { font-family: var(--font-display); font-size: 36px; font-weight: 800; background: linear-gradient(90deg,#00fac2,#3bdcff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+    .subtitle { font-family: var(--font-mono); font-size: 11px; letter-spacing: 2px; color: var(--text-dimmer); margin-bottom: 40px; }
+    .section-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--text); margin: 40px 0 20px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .section-intro { font-size: 14px; color: var(--text-dim); line-height: 1.7; margin-bottom: 24px; max-width: 800px; }
+    .api-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .api-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; transition: border-color 0.2s; }
+    .api-card:hover { border-color: rgba(0,250,194,0.35); }
+    .api-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+    .api-name { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--text); }
+    .cost-badge { padding: 4px 10px; border-radius: 8px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .free { background: rgba(16,240,122,0.12); color: var(--green); border: 1px solid rgba(16,240,122,0.3); }
+    .freemium { background: rgba(251,191,36,0.12); color: var(--amber); border: 1px solid rgba(251,191,36,0.3); }
+    .paid { background: rgba(249,115,22,0.12); color: var(--orange); border: 1px solid rgba(249,115,22,0.3); }
+    .api-purpose { font-size: 12px; color: var(--text-dim); line-height: 1.5; margin-bottom: 12px; }
+    .api-cost-detail { font-family: var(--font-mono); font-size: 11px; color: var(--amber); background: rgba(251,191,36,0.06); border: 1px solid rgba(251,191,36,0.15); border-radius: 6px; padding: 8px 10px; margin-bottom: 12px; line-height: 1.6; }
+    .api-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; background: rgba(0,250,194,0.08); border: 1px solid rgba(0,250,194,0.25); color: var(--cyan); font-family: var(--font-mono); font-size: 10px; text-decoration: none; letter-spacing: 0.5px; transition: all 0.2s; }
+    .api-link:hover { background: rgba(0,250,194,0.15); }
+    .approval-needed { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 6px; font-family: var(--font-mono); font-size: 9px; background: rgba(239,68,68,0.1); color: var(--red); border: 1px solid rgba(239,68,68,0.25); margin-left: 8px; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.5px; background: rgba(59,220,255,0.1); color: #3bdcff; border: 1px solid rgba(59,220,255,0.25); margin-right: 4px; margin-top: 4px; }
+    .summary-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 30px; }
+    .summary-table th { background: rgba(0,250,194,0.08); color: var(--cyan); padding: 12px 16px; text-align: left; font-family: var(--font-mono); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+    .summary-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--text-dim); }
+    .summary-table tr:hover td { background: rgba(0,250,194,0.02); }
+    .total-row td { color: var(--cyan); font-weight: 700; font-family: var(--font-display); font-size: 15px; border-top: 2px solid rgba(0,250,194,0.3); }
+    .arch-section { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+    .arch-title { font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.5px; color: var(--cyan); text-transform: uppercase; margin-bottom: 16px; }
+    .arch-step { display: flex; gap: 16px; margin-bottom: 14px; align-items: flex-start; }
+    .arch-num { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--cyan); background: rgba(0,250,194,0.1); border: 1px solid rgba(0,250,194,0.3); border-radius: 6px; padding: 3px 9px; flex-shrink: 0; }
+    .arch-desc { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+    .arch-desc strong { color: var(--text); }
+    .note-box { background: rgba(251,191,36,0.05); border: 1px solid rgba(251,191,36,0.2); border-radius: 12px; padding: 16px 20px; margin: 20px 0; font-size: 13px; color: var(--text-dim); line-height: 1.7; }
+    .note-box strong { color: var(--amber); }
+  </style>
+</head>
+<body>
+
+<h1>GeoShield — API & Integration Reference</h1>
+<div class="subtitle">COMPLETE API LIST · COST BREAKDOWN · APPROVAL GUIDE · FOR MANAGER REVIEW</div>
+
+<div class="section-intro">
+  This document lists every external API, service, and integration required to fully operationalize the GeoShield AI Geo-Risk Intelligence Platform. Each entry includes purpose, tier, detailed cost, and a direct link for procurement/approval. Total monthly cost estimate is included at the bottom for manager sign-off.
+</div>
+
+<!-- ─────────────────────────────────────── -->
+<div class="section-title">📡 Data Ingestion — Risk Signal APIs</div>
+<div class="section-intro">These APIs feed the AI geo-risk scanner with raw intelligence: news, weather, traffic, air quality, and public safety data.</div>
+
+<div class="api-grid">
+
+  <div class="api-card">
+    <div class="api-top">
+      <div class="api-name">NewsAPI.org</div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span class="cost-badge freemium">FREEMIUM</span>
+        <span class="approval-needed">APPROVAL</span>
+      </div>
+    </div>
+    <div class="api-purpose">Scans 150,000+ news sources globally for keywords near office locations: floods, protests, strikes, road closures, health alerts. Primary source for early threat detection.</div>
+    <div class="api-cost-detail">
+      Free Tier: 100 req/day · 1 month historical<br>
+      Developer: $449/month → 250 req/hour · 6 month historical<br>
+      <strong>Recommended: Developer Plan = $449/month</strong>
+    </div>
+    <div style="margin-bottom:8px">
+      <span class="tag">News</span><span class="tag">Protests</span><span class="tag">Alerts</span>
+    </div>
+    <a href="https://newsapi.org/pricing" target="_blank" class="api-link">🔗 newsapi.org/pricing</a>
+  </div>
+
+  <div class="api-card">
+    <div class="api-top">
+      <div class="api-name">OpenWeatherMap API</div>
+      <span class="cost-badge freemium">FREEMIUM</span>
+    </div>
+    <div class="api-purpose">Real-time weather data, IMD-linked alerts, storm warnings, heavy rainfall, cyclone tracking for all Indian office locations. Includes weather forecast (5-day) and historical data.</div>
+    <div class="api-cost-detail">
+      Free: 1,000 calls/day<br>
+      Startup: $40/month → 100,000 calls/day<br>
+      One Call API 3.0: Pay-as-you-go after 1,000 free calls/day<br>
+      <strong>Estimated: ~$20–40/month for our usage</strong>
+    </div>
+    <div style="margin-bottom:8px">
+      <span class="tag">Weather</span><span class="tag">Rainfall</span><span class="tag">Cyclone</span>
+    </div>
+    <a href="https://openweathermap.org/price" target="_blank" class="api-link">🔗 openweathermap.org/price</a>
+  </div>
+
+  <div class="api-card">
+    <div class="api-top">
+      <div class="api-name">Google Maps / Roads API</div>
+      <span class="cost-badge paid">PAID (PAY-AS-YOU-GO)</span>
+    </div>
+    <div class="api-purpose">Real-time traffic conditions, road closure detection, ETA calculation, and live route analysis for all 18 office locations across India.</div>
+    <div class="api-cost-detail">
+      $200 free credit/month (new accounts)<br>
+      Distance Matrix: $5 per 1,000 elements<br>
+      Directions API: $5 per 1,000 requests<br>
+      <strong>Estimated with free credit: ~$0–30/month</strong>
+    </div>
+    <div style="margin-bottom:8px">
+      <span class="tag">Traffic</span><span class="tag">Routes</span><span class="tag">Closures</span>
+    </div>
+    <a href="https://mapsplatform.google.com/pricing/" target="_blank" class="api-link">🔗 mapsplatform.google.com</a>
+  </div>
+
+  <div class="api-card">
+    <div class="api-top">
+      <div class="api-name">TomTom Traffic API</div>
+      <span class="cost-badge freemium">FREEMIUM</span>
+    </div>
+    <div class="api-purpose">Traffic flow data, incident detection, congestion scoring. Excellent India coverage. Alternative to Google Traffic — good for India-specific road incidents.</div>
+    <div class="api-cost-detail">
+      Free: 2,500 req/day (Traffic Flow + Incidents)<br>
+      Basic Plan: $0 (open registration)<br>
+      Paid starts at $0.50 per 1,000 requests beyond free<br>
+      <strong>Likely FREE for our usage volume</strong>
+    </div>
+    <div style="margin-bottom:8px">
+      <span class="tag">Traffic</span><span class="tag">India Roads</span>
+    </div>
+    <a href="https://developer.tomtom.com/traffic-api/documentation/traffic-flow/flow-segment-data" target="_blank" class="api-link">🔗 developer.tomtom.com</a>
+  </div>
+
+  <div class="api-card">
+    <div class="api-top">
+      <div class="api-name">AQI / AQICN API</div>
+      <span class="cost-badge free">FREE</span>
+    </div>
+    <div class="api-purpose">Real-time air quality index (AQI) for all major Indian cities. Tracks PM2.5, PM10, NO2, O3. Critical for health advisories in Gurgaon, Mumbai, Delhi NCR zones.</div>
+    <div class="api-cost-detail">
+      Token-based FREE API<br>
+      Covers 1,000+ India monitoring stations<br>
+      No cost for standard usage<br>
+      <strong>FREE — No approval needed</strong>
+    </div>
+    <div style="margin-bottom:8px">
+      <span class="tag">Air Quality</span><span class="tag">Health</span>
+    </div>
+    <a href="https://aqicn.org/api/" target="_blank" class="api-link">🔗 aqicn.org/api</a>
+  </div>
+
+  <div class="api-card">
+    <div class="api-top">
+      <div class="api-name">India Meteorological Dept (IMD)</div>
+      <span class="cost-badge free">FREE (GOVT)</span>
+    </div>
+    <div class="api-purpose">Official Indian government weather alerts, cyclone bulletins, Red/Orange/Yellow warnings. Most authoritative source for extreme weather decisions. Direct integration via scraping or RSS.</div>
+    <div class="api-cost-detail">
+      Completely free — government open data<br>
+      Data via: imd.gov.in + RSS feeds<br>
+      No API key required<br>
+      <strong>FREE — No approval needed</strong>
+    </div>
+    <div style="margin-bottom:8px">
+      <span class="tag">IMD</span><span class="tag">Cyclone</span><span class="tag">Red Alert</span>
+    </div>
+    <a href="https://imd.gov.in" target="_blank" class="api-link">🔗 imd.gov.in</a>
+  </div>
+
+  <div class="api-card">
+    <div class="api-top">
+      <div class="api-name">OpenAI / Claude API (AI Engine)</div>
+      <span class="cost-badge paid">PAID</span>
+    </div>
+    <div class="api-purpose">Core AI intelligence layer. Processes raw news + weather + traffic data, classifies risk type, scores severity, generates natural language alerts and advisory messages automatically.</div>
+    <div class="api-cost-detail">
+      OpenAI GPT-4o: $2.50/1M input tokens + $10/1M output tokens<br>
+      Claude Sonnet 4.6: $3/1M input + $15/1M output<br>
+      <strong>Estimated: $50–100/month based on 15-min scans</strong>
+    </div>
+    <div style="margin-bottom:8px">
+      <span class="tag">AI Classification</span><span class="tag">Alert Generation</span>
+    </div>
+    <a href="https://openai.com/api/pricing/" target="_blank" class="api-link">🔗 openai.com/api/pricing</a>
+  </div>
+
+  <div class="api-card">
+    <div class="api-top">
+      <div class="api-name">GDACS (Disaster Alerts)</div>
+      <span class="cost-badge free">FREE (UN)</span>
+    </div>
+    <div class="api-purpose">UN-backed Global Disaster Alert and Coordination System. Provides earthquake, flood, cyclone, and major disaster alerts worldwide. RSS/GeoRSS feeds available.</div>
+    <div class="api-cost-detail">
+      Completely free — UN open data<br>
+      GeoRSS and JSON feeds available<br>
+      <strong>FREE — No approval needed</strong>
+    </div>
+    <div style="margin-bottom:8px">
+      <span class="tag">Disaster</span><span class="tag">UN Data</span>
+    </div>
+    <a href="https://gdacs.org/xml/rss.xml" target="_blank" class="api-link">🔗 gdacs.org</a>
+  </div>
+
+</div>
+
+<!-- ─────────────────────────────────────── -->
+<div class="section-title">📧 Communication & Alert Delivery</div>
+<div class="section-intro">These services handle the dispatch of alerts via email, Teams, and SMS to employees when a risk is detected.</div>
+
+<div class="api-grid">
+
+  <div class="api-card">
+    <div class="api-top">
+      <div class="api-name">Microsoft Graph API</div>
+      <span class="cost-badge free">FREE (INCLUDED IN M365)</span>
+    </div>
+    <div class="api-purpose">Send emails via Outlook and messages to MS Teams channels automatically when GeoShield triggers an alert. Ascendion already uses Microsoft 365 — this API is included.</div>
+    <div class="api-cost-detail">
+      Included in Microsoft 365 / Azure AD subscription<br>
+      No extra cost if Ascendion uses M365<br>
+      <strong>FREE — Just needs Azure App Registration</strong>
+    </div>
+    <div style="margin-bottom:8px">
+      <span class="tag">Email</span><span class="tag">MS Teams</span><span class="tag">Outlook</span>
+    </div>
+    <a href="https://developer.microsoft.com/en-us/graph/graph-explorer" target="_blank" class="api-link">🔗 Graph Explorer</a>
+  </div>
+
+  <div class="api-card">
+    <div class="api-top">
+      <div class="api-name">SendGrid Email API</div>
+      <span class="cost-badge freemium">FREEMIUM</span>
+    </div>
+    <div class="api-purpose">Transactional email platform for mass alert dispatch. Better deliverability than standard Outlook for bulk alerts. Template management, tracking (open/click rates), unsubscribe handling.</div>
+    <div class="api-cost-detail">
+      Free: 100 emails/day forever<br>
+      Essentials: $19.95/month → 50,000 emails/month<br>
+      <strong>Recommended: Essentials $19.95/month</strong>
+    </div>
+    <div style="margin-bottom:8px">
+      <span class="tag">Email Alerts</span><span class="tag">Templates</span>
+    </div>
+    <a href="https://sendgrid.com/en-us/pricing" target="_blank" class="api-link">🔗 sendgrid.com/pricing</a>
+  </div>
+
+  <div class="api-card">
+    <div class="api-top">
+      <div class="api-name">Twilio SMS API</div>
+      <span class="cost-badge paid">PAID (PAY-AS-YOU-GO)</span>
+    </div>
+    <div class="api-purpose">SMS alerts for critical/emergency situations when employees may not be checking email. Useful for flood, cyclone, or critical safety alerts requiring instant reach.</div>
+    <div class="api-cost-detail">
+      India SMS: ~₹0.40–0.60 per SMS (~$0.005)<br>
+      No monthly fee — pay per use<br>
+      $0.0079/SMS (US pricing) · India rates lower<br>
+      <strong>Estimated: $10–30/month for critical alerts only</strong>
+    </div>
+    <div style="margin-bottom:8px">
+      <span class="tag">SMS</span><span class="tag">Emergency</span>
+    </div>
+    <a href="https://www.twilio.com/en-us/sms/pricing/in" target="_blank" class="api-link">🔗 twilio.com/sms/pricing/in</a>
+  </div>
+
+  <div class="api-card">
+    <div class="api-top">
+      <div class="api-name">Microsoft Teams Webhook</div>
+      <span class="cost-badge free">FREE</span>
+    </div>
+    <div class="api-purpose">Incoming webhooks to post formatted alert cards directly into MS Teams channels (e.g., #geo-risk-alerts, #bangalore-team). No extra API needed — built into Teams.</div>
+    <div class="api-cost-detail">
+      Completely free — built into MS Teams<br>
+      Uses Adaptive Cards for rich formatting<br>
+      <strong>FREE — No approval needed</strong>
+    </div>
+    <div style="margin-bottom:8px">
+      <span class="tag">MS Teams</span><span class="tag">Cards</span>
+    </div>
+    <a href="https://learn.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook" target="_blank" class="api-link">🔗 MS Teams Docs</a>
+  </div>
+
+</div>
+
+<!-- ─────────────────────────────────────── -->
+<div class="section-title">🗄️ Backend Infrastructure</div>
+<div class="section-intro">Storage, scheduling, and automation infrastructure needed to run GeoShield as a persistent, automated system.</div>
+
+<div class="api-grid">
+
+  <div class="api-card">
+    <div class="api-top">
+      <div class="api-name">Firebase (Google)</div>
+      <span class="cost-badge freemium">FREEMIUM</span>
+    </div>
+    <div class="api-purpose">Real-time database to store office data, alert logs, risk history, and push live updates to the dashboard without page refresh. Firestore for structured data.</div>
+    <div class="api-cost-detail">
+      Spark (Free): 1GB storage, 50K reads/day, 20K writes/day<br>
+      Blaze (Pay-as-you-go): $0.06/GB storage, $0.06/100K reads<br>
+      <strong>Likely FREE on Spark tier initially</strong>
+    </div>
+    <div style="margin-bottom:8px">
+      <span class="tag">Database</span><span class="tag">Real-time</span>
+    </div>
+    <a href="https://firebase.google.com/pricing" target="_blank" class="api-link">🔗 firebase.google.com/pricing</a>
+  </div>
+
+  <div class="api-card">
+    <div class="api-top">
+      <div class="api-name">Vercel / Netlify Hosting</div>
+      <span class="cost-badge free">FREE</span>
+    </div>
+    <div class="api-purpose">Host the GeoShield dashboard as a web application. Automatic HTTPS, global CDN, and Git-based deployment. Zero infrastructure management needed.</div>
+    <div class="api-cost-detail">
+      Vercel Free: Unlimited deploys, custom domain, 100GB bandwidth<br>
+      Netlify Free: Similar features<br>
+      Pro starts at $20/month if team access needed<br>
+      <strong>FREE tier sufficient for internal tool</strong>
+    </div>
+    <div style="margin-bottom:8px">
+      <span class="tag">Hosting</span><span class="tag">Dashboard</span>
+    </div>
+    <a href="https://vercel.com/pricing" target="_blank" class="api-link">🔗 vercel.com/pricing</a>
+  </div>
+
+  <div class="api-card">
+    <div class="api-top">
+      <div class="api-name">GitHub Actions (Scheduler)</div>
+      <span class="cost-badge free">FREE</span>
+    </div>
+    <div class="api-purpose">Schedule the AI geo-risk scan to run every 15 minutes automatically using cron jobs. GitHub Actions provides 2,000 free CI/CD minutes per month — more than enough.</div>
+    <div class="api-cost-detail">
+      Free: 2,000 minutes/month on public repos<br>
+      Private repos: 2,000 min free then $0.008/min<br>
+      <strong>FREE — Our scans = ~2,880 min/month (borderline)</strong><br>
+      Alternative: Use Vercel Cron (free)
+    </div>
+    <div style="margin-bottom:8px">
+      <span class="tag">Scheduler</span><span class="tag">Automation</span>
+    </div>
+    <a href="https://docs.github.com/en/actions/administering-github-actions/usage-limits-billing-and-administration" target="_blank" class="api-link">🔗 GitHub Actions Pricing</a>
+  </div>
+
+  <div class="api-card">
+    <div class="api-top">
+      <div class="api-name">Airtable / Google Sheets</div>
+      <span class="cost-badge free">FREE</span>
+    </div>
+    <div class="api-purpose">Store the master office database (locations, coordinates, employee counts, BCP contacts), alert history log, and allow non-technical users to update office info without code.</div>
+    <div class="api-cost-detail">
+      Google Sheets: Completely free via Google Workspace<br>
+      Airtable Free: Up to 1,000 records, 5 editors<br>
+      <strong>FREE — Google Sheets preferred (already in Ascendion stack)</strong>
+    </div>
+    <div style="margin-bottom:8px">
+      <span class="tag">Database</span><span class="tag">No-code</span>
+    </div>
+    <a href="https://airtable.com/pricing" target="_blank" class="api-link">🔗 airtable.com/pricing</a>
+  </div>
+
+</div>
+
+<!-- ─────────────────────────────────────── -->
+<div class="section-title">💰 Total Cost Summary — Manager Approval Sheet</div>
+
+<table class="summary-table">
+  <thead>
+    <tr>
+      <th>Service</th>
+      <th>Purpose</th>
+      <th>Tier</th>
+      <th>Monthly Cost (USD)</th>
+      <th>Monthly Cost (INR ~)</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>NewsAPI.org</td>
+      <td>News / protest / event scanning</td>
+      <td>Developer</td>
+      <td>$449</td>
+      <td>₹37,500</td>
+      <td>Can start with free tier, upgrade when needed</td>
+    </tr>
+    <tr>
+      <td>OpenWeatherMap</td>
+      <td>Weather, rainfall, storm alerts</td>
+      <td>Startup</td>
+      <td>$40</td>
+      <td>₹3,340</td>
+      <td>Or ~$20 pay-as-you-go</td>
+    </tr>
+    <tr>
+      <td>Google Maps APIs</td>
+      <td>Traffic, route analysis</td>
+      <td>Pay-as-you-go</td>
+      <td>$0–30</td>
+      <td>₹0–2,500</td>
+      <td>$200 free credit covers most usage</td>
+    </tr>
+    <tr>
+      <td>TomTom Traffic</td>
+      <td>India road incidents</td>
+      <td>Free</td>
+      <td>$0</td>
+      <td>₹0</td>
+      <td>Free tier sufficient</td>
+    </tr>
+    <tr>
+      <td>AQICN API</td>
+      <td>Air quality monitoring</td>
+      <td>Free</td>
+      <td>$0</td>
+      <td>₹0</td>
+      <td>No cost</td>
+    </tr>
+    <tr>
+      <td>IMD / GDACS</td>
+      <td>Govt weather + disaster alerts</td>
+      <td>Free</td>
+      <td>$0</td>
+      <td>₹0</td>
+      <td>Open government data</td>
+    </tr>
+    <tr>
+      <td>OpenAI GPT-4o API</td>
+      <td>AI risk classification + alert gen</td>
+      <td>Pay-as-you-go</td>
+      <td>$50–100</td>
+      <td>₹4,200–8,400</td>
+      <td>Core AI engine — essential</td>
+    </tr>
+    <tr>
+      <td>Microsoft Graph API</td>
+      <td>Email + Teams alerts</td>
+      <td>Free (M365)</td>
+      <td>$0</td>
+      <td>₹0</td>
+      <td>Already in Ascendion M365 plan</td>
+    </tr>
+    <tr>
+      <td>MS Teams Webhook</td>
+      <td>Teams channel alerts</td>
+      <td>Free</td>
+      <td>$0</td>
+      <td>₹0</td>
+      <td>Built into Teams</td>
+    </tr>
+    <tr>
+      <td>SendGrid</td>
+      <td>Bulk email deliverability</td>
+      <td>Essentials</td>
+      <td>$19.95</td>
+      <td>₹1,665</td>
+      <td>Optional if using Graph API</td>
+    </tr>
+    <tr>
+      <td>Twilio SMS</td>
+      <td>Critical SMS alerts</td>
+      <td>Pay-as-you-go</td>
+      <td>$10–30</td>
+      <td>₹840–2,500</td>
+      <td>For emergency alerts only</td>
+    </tr>
+    <tr>
+      <td>Firebase</td>
+      <td>Real-time database + hosting</td>
+      <td>Free (Spark)</td>
+      <td>$0</td>
+      <td>₹0</td>
+      <td>Free tier sufficient initially</td>
+    </tr>
+    <tr>
+      <td>Vercel</td>
+      <td>Dashboard hosting</td>
+      <td>Free</td>
+      <td>$0</td>
+      <td>₹0</td>
+      <td>Free for internal tool</td>
+    </tr>
+    <tr>
+      <td>GitHub Actions</td>
+      <td>Scheduled scanning automation</td>
+      <td>Free</td>
+      <td>$0</td>
+      <td>₹0</td>
+      <td>Monitor usage limits</td>
+    </tr>
+    <tr class="total-row">
+      <td colspan="3">TOTAL — MINIMUM VIABLE (Free APIs + AI only)</td>
+      <td>~$50–130/month</td>
+      <td>~₹4,200–10,900/month</td>
+      <td>With Graph API for alerts</td>
+    </tr>
+    <tr class="total-row">
+      <td colspan="3">TOTAL — FULL PRODUCTION (All paid tiers)</td>
+      <td>~$550–650/month</td>
+      <td>~₹46,000–54,000/month</td>
+      <td>Includes NewsAPI Developer plan</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="note-box">
+  <strong>💡 Recommendation for Initial Approval:</strong> Start with the <strong>Minimum Viable setup (~$50–130/month)</strong> using Free APIs + OpenAI API + Microsoft Graph (already included in M365). This covers weather, traffic, air quality, government alerts, AI classification, and email + Teams delivery. NewsAPI Developer plan can be added once the system proves value — or you can start with their free tier (100 req/day) during pilot phase. The <strong>total initial ask is approximately ₹5,000–10,000/month</strong>, which is extremely low for a 24x7 AI-powered BCP intelligence system covering 18 offices and 2,500+ employees.
+</div>
+
+<!-- ─────────────────────────────────────── -->
+<div class="section-title">🏗️ System Architecture Overview</div>
+
+<div class="arch-section">
+  <div class="arch-title">How GeoShield Works — End-to-End Flow</div>
+  <div class="arch-step">
+    <span class="arch-num">01</span>
+    <div class="arch-desc"><strong>Data Ingestion (every 15 min):</strong> GitHub Actions cron triggers the scanner. Python/Node.js backend calls NewsAPI, OpenWeatherMap, Google Traffic, AQICN, IMD RSS simultaneously for each office city.</div>
+  </div>
+  <div class="arch-step">
+    <span class="arch-num">02</span>
+    <div class="arch-desc"><strong>AI Classification:</strong> Raw signals are sent to OpenAI/Claude API with a structured prompt: "Given these signals near [CITY], classify risk type, severity (Clear/Watch/Disruption/Critical), impacted offices, estimated employee count, and recommended action."</div>
+  </div>
+  <div class="arch-step">
+    <span class="arch-num">03</span>
+    <div class="arch-desc"><strong>Risk Scoring:</strong> AI output is structured into a JSON risk object per city. Stored in Firebase Firestore with timestamp, source, severity score, and alert trigger conditions.</div>
+  </div>
+  <div class="arch-step">
+    <span class="arch-num">04</span>
+    <div class="arch-desc"><strong>Dashboard Update:</strong> Firebase real-time listener pushes updated risk data to GeoShield dashboard instantly. Status colors, map nodes, and alert cards update live — no refresh needed.</div>
+  </div>
+  <div class="arch-step">
+    <span class="arch-num">05</span>
+    <div class="arch-desc"><strong>Alert Dispatch:</strong> If severity ≥ Watch, GeoShield triggers Microsoft Graph API to send formatted email + Teams message to affected office distribution lists. For Critical: SMS via Twilio is also triggered.</div>
+  </div>
+  <div class="arch-step">
+    <span class="arch-num">06</span>
+    <div class="arch-desc"><strong>Logging:</strong> All alerts, dispatches, and acknowledgements are logged to Google Sheets / Firebase for audit trail, manager reporting, and monthly BCP review.</div>
+  </div>
+</div>
+
+<div class="note-box" style="margin-top:30px">
+  <strong>🎯 Skills Required to Build This:</strong> This project uses HTML/CSS/JS (frontend dashboard — already built), Python or Node.js (backend scanner), REST API integration, OpenAI API, Firebase, and Microsoft Graph API. All are standard web development skills. No specialized AI engineering background required — the AI is used via simple API calls with well-crafted prompts.
+</div>
+
+</body>
+</html>
